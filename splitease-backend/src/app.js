@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.routes.js";
+import googleRoutes from "./routes/google.routes.js";
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use(cookieParser());
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
 app.use("/auth", authRoutes);
+app.use("/auth", googleRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
